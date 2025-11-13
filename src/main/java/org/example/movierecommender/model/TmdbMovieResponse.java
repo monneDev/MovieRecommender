@@ -8,7 +8,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class TmdbSearchResponse {
+public class TmdbMovieResponse {
     private int page;
     private List<TmdbMovieDto> results;
 }

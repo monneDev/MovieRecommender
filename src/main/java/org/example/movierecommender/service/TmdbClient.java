@@ -4,7 +4,7 @@ import org.example.movierecommender.dto.*;
 import org.example.movierecommender.dto.TmdbGenreDto;
 import org.example.movierecommender.dto.TmdbMovieDto;
 import org.example.movierecommender.model.TmdbGenreResponse;
-import org.example.movierecommender.model.TmdbSearchResponse;
+import org.example.movierecommender.model.TmdbMovieResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -42,11 +42,11 @@ public class TmdbClient {
                 typePath, encodedTitle, tmdbKey
         );
 
-        TmdbSearchResponse response = webClient.get()
+        TmdbMovieResponse response = webClient.get()
                 .uri(url)
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
-                .bodyToMono(TmdbSearchResponse.class)
+                .bodyToMono(TmdbMovieResponse.class)
                 .block();
 
 
@@ -103,11 +103,11 @@ public class TmdbClient {
                 type, timeWindow, tmdbKey
         );
 
-        TmdbSearchResponse response = webClient.get()
+        TmdbMovieResponse response = webClient.get()
                 .uri(url)
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
-                .bodyToMono(TmdbSearchResponse.class)
+                .bodyToMono(TmdbMovieResponse.class)
                 .block();
 
         if (response == null || response.getResults() == null || response.getResults().isEmpty()) {

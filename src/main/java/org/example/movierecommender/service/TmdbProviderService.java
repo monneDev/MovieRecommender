@@ -33,8 +33,7 @@ public class TmdbProviderService {
         for (MovieResultDto dto : result) {
             TmdbProviderResponse response = fetchWatchProviders(type, dto.getId());
 
-            // Hvis du kun vil bruge DK:
-            List<TmdbProviderDto> providers = mapToSimpleProviders(response, "DK");
+            List<TmdbProviderDto> providers = mapToProvidersDto(response, "DK");
 
             dto.setProviders(providers);
         }
@@ -57,7 +56,7 @@ public class TmdbProviderService {
                 .block();
     }
 
-    private List<TmdbProviderDto> mapToSimpleProviders(TmdbProviderResponse response, String countryCode) {
+    private List<TmdbProviderDto> mapToProvidersDto(TmdbProviderResponse response, String countryCode) {
         if (response == null || response.getResults() == null) {
             return List.of();
         }
@@ -69,7 +68,7 @@ public class TmdbProviderService {
 
         List<TmdbProviderDto> list = new ArrayList<>();
 
-        // flatrate
+        // Stream
         if (countryProviders.getFlatrate() != null) {
             int count = 0;
             for (ProviderDetails p : countryProviders.getFlatrate()) {
