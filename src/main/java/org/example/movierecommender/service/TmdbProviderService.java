@@ -1,13 +1,12 @@
 package org.example.movierecommender.service;
 
-import org.example.movierecommender.dto.CountryProviders;
+import org.example.movierecommender.model.CountryProviders;
 import org.example.movierecommender.dto.MovieResultDto;
 import org.example.movierecommender.dto.TmdbProviderDto;
 import org.example.movierecommender.model.ProviderDetails;
 import org.example.movierecommender.model.TmdbProviderResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 

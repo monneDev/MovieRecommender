@@ -4,7 +4,7 @@ import org.example.movierecommender.dto.*;
 import org.example.movierecommender.dto.TmdbGenreDto;
 import org.example.movierecommender.dto.TmdbMovieDto;
 import org.example.movierecommender.model.TmdbGenreResponse;
-import org.example.movierecommender.model.TmdbProviderResponse;
+import org.example.movierecommender.model.TmdbSearchResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;

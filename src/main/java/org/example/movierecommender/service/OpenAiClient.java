@@ -2,7 +2,7 @@ package org.example.movierecommender.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.example.movierecommender.dto.ChatCompletionsRequest;
+import org.example.movierecommender.model.ChatCompletionsRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;

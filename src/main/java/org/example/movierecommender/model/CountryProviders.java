@@ -1,8 +1,7 @@
-package org.example.movierecommender.dto;
+package org.example.movierecommender.model;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.example.movierecommender.model.ProviderDetails;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package org.example.movierecommender.dto;
+package org.example.movierecommender.model;
 
 import lombok.Getter;
 import lombok.Setter;

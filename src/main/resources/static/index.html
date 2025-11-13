@@ -1,108 +1,108 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Movie/Tv Show recommender</title>
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://unpkg.com/feather-icons"></script>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Movie/Tv Show recommender</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+    <script src="https://unpkg.com/feather-icons"></script>
 </head>
 <body>
 
 <main class="container">
-  <section>
-    <h1 id="mainTitle">Discover Your Next Favorite Movie</h1>
-    <p>Tell us what you're in the mood for or what kind of movie/TV show you like and we'll magically find perfect recommendations!</p>
-  </section>
+    <section>
+        <h1 id="mainTitle">Discover Your Next Favorite Movie</h1>
+        <p>Tell us what you're in the mood for or what kind of movie/TV show you like and we'll magically find perfect
+            recommendations!</p>
+    </section>
 
-  <section>
-    <form class="recommendationForm">
-      <div>
-        <label for="description">
-          <i data-feather="film"></i> Describe what you want to watch
-        </label>
-        <textarea id="description" rows="4" required
-                  placeholder="e.g. 'A sci-fi movie with time travel and emotional depth' or 'A comedy series about workplace humor'"></textarea>
-      </div>
+    <section>
+        <form class="recommendationForm">
+            <div>
+                <label for="description">
+                    <i data-feather="film"></i> Describe what you want to watch
+                </label>
+                <textarea id="description" rows="4" required
+                          placeholder="e.g. 'A sci-fi movie with time travel and emotional depth' or 'A comedy series about workplace humor'"></textarea>
+            </div>
 
-      <div class="form-row">
-        <div>
-          <label for="count">
-            <i data-feather="list"></i> Number of recommendations
-          </label>
-          <select id="count">
-            <option value="5" selected>5</option>
-            <option value="10">10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-          </select>
+            <div class="form-row">
+                <div>
+                    <label for="count">
+                        <i data-feather="list"></i> Number of recommendations
+                    </label>
+                    <select id="count">
+                        <option value="5" selected>5</option>
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>
+                        <i data-feather="tv"></i> Content Type
+                    </label>
+                    <div class="content-type-options">
+                        <label for="movie">
+                            <input type="radio" name="contentType" id="movie" value="movie" checked>
+                            Movies
+                        </label>
+                        <label for="tv">
+                            <input type="radio" name="contentType" id="tv" value="tv">
+                            TV Shows
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Find My Movies</button>
+        </form>
+    </section>
+    <div class="movieCardContainer">
+        <h2 id="reco">Recommendations</h2>
+        <section id="results" class="results"></section>
+
+        <h2>Trending Movies Today</h2>
+        <div class="carousel">
+            <button class="nav prev" aria-label="Scroll left">‹</button>
+            <section id="dailyMovie" class="row"></section>
+            <button class="nav next" aria-label="Scroll right">›</button>
         </div>
 
-        <div>
-          <label>
-            <i data-feather="tv"></i> Content Type
-          </label>
-          <div class="content-type-options">
-            <label for="movie">
-              <input type="radio" name="contentType" id="movie" value="movie" checked>
-              Movies
-            </label>
-            <label for="tv">
-              <input type="radio" name="contentType" id="tv" value="tv">
-              TV Shows
-            </label>
-          </div>
+        <h2>Trending Tv Shows Today</h2>
+        <div class="carousel">
+            <button class="nav prev" aria-label="Scroll left">‹</button>
+            <section id="dailyTv" class="row"></section>
+            <button class="nav next" aria-label="Scroll right">›</button>
         </div>
-      </div>
 
-      <button type="submit" id="submitBtn">Find My Movies</button>
-    </form>
-  </section>
-  <div class="movieCardContainer">
-    <h2 id="reco">Recommendations</h2>
-    <section id="results" class="results"></section>
+        <h2>Trending Movies This Week</h2>
+        <div class="carousel">
+            <button class="nav prev" aria-label="Scroll left">‹</button>
+            <section id="weeklyMovie" class="row"></section>
+            <button class="nav next" aria-label="Scroll right">›</button>
+        </div>
 
-    <h2>Trending Movies Today</h2>
-    <div class="carousel">
-      <button class="nav prev" aria-label="Scroll left">‹</button>
-      <section id="dailyMovie" class="row"></section>
-      <button class="nav next" aria-label="Scroll right">›</button>
+        <h2>Trending Tv Shows This Week</h2>
+        <div class="carousel">
+            <button class="nav prev" aria-label="Scroll left">‹</button>
+            <section id="weeklyTv" class="row"></section>
+            <button class="nav next" aria-label="Scroll right">›</button>
+        </div>
     </div>
-
-    <h2>Trending Tv Shows Today</h2>
-    <div class="carousel">
-      <button class="nav prev" aria-label="Scroll left">‹</button>
-      <section id="dailyTv" class="row"></section>
-      <button class="nav next" aria-label="Scroll right">›</button>
-    </div>
-
-    <h2>Trending Movies This Week</h2>
-    <div class="carousel">
-      <button class="nav prev" aria-label="Scroll left">‹</button>
-      <section id="weeklyMovie" class="row"></section>
-      <button class="nav next" aria-label="Scroll right">›</button>
-    </div>
-
-    <h2>Trending Tv Shows This Week</h2>
-    <div class="carousel">
-      <button class="nav prev" aria-label="Scroll left">‹</button>
-      <section id="weeklyTv" class="row"></section>
-      <button class="nav next" aria-label="Scroll right">›</button>
-    </div>
-  </div>
 </main>
 
-<!-- Movie Details Modal -->
 <div id="movieModal" class="modal">
-  <div class="modal-content">
-    <span id="modalClose" class="close">&times;</span>
-    <div id="modalBody" class="modal-body"></div>
-  </div>
+    <div class="modal-content">
+        <span id="modalClose" class="close">&times;</span>
+        <div id="modalBody" class="modal-body"></div>
+    </div>
 </div>
 
 <script src="js/recommender.js"></script>
 <script>
-  feather.replace();
+    feather.replace();
 </script>
 </body>
 </html>

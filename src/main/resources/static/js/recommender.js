@@ -228,11 +228,15 @@ function initCarousel(carouselEl) {
         next.style.visibility = atEnd ? "hidden" : "visible";
     };
 
-    prev.addEventListener("click", () => { row.scrollBy({ left: -page(), behavior: "smooth" }); });
-    next.addEventListener("click", () => { row.scrollBy({ left:  page(), behavior: "smooth" }); });
+    prev.addEventListener("click", () => {
+        row.scrollBy({left: -page(), behavior: "smooth"});
+    });
+    next.addEventListener("click", () => {
+        row.scrollBy({left: page(), behavior: "smooth"});
+    });
 
     row.addEventListener("scroll", updateButtons);
     window.addEventListener("resize", updateButtons);
-    
+
     updateButtons();
 }
