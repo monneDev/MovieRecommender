@@ -58,10 +58,9 @@ public class OpenAiClient {
 
     private List<String> extractTitlesFromResponse(String responseJson) {
         try {
-            // Parser response fra ai til JSON træ
             JsonNode root = objectMapper.readTree(responseJson);
 
-            // Henter værdien af content ud fra stien i træet
+            // Henter værdien af content
             String content = root
                     .path("choices").get(0)
                     .path("message").path("content").asText();
@@ -73,7 +72,7 @@ public class OpenAiClient {
                     .replaceAll("```$", "")
                     .trim();
 
-            // Tager fat i hver enkelt item i JSON-array og tilføjer det til et List
+            // Tager fat i hver enkelt item og tilføjer det til et List
             JsonNode arrayNode = objectMapper.readTree(content);
 
             List<String> titles = new ArrayList<>();
